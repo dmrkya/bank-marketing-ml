@@ -143,3 +143,11 @@ UCI Machine Learning Repository.
 The project applies preprocessing and feature engineering
 to the original dataset. The raw dataset is downloaded
 separately and is not included in this repository.
+
+## Project License
+
+The project code is licensed under the MIT License.
+See [LICENSE.md](LICENSE.md) for details.
+
+The Bank Marketing dataset is separately licensed under
+CC BY 4.0. See the dataset attribution section above.
