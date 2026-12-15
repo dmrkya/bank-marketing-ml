@@ -1,0 +1,36 @@
+# Virtual environments
+.venv*/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# IDE and operating system
+.idea/
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local datasets
+data/raw/
+data/processed/
+data/new_customers.csv
+data/predictions.csv
+
+# Trained models
+models/
+*.joblib
+*.pkl
+
+/src/reports/
