@@ -68,6 +68,12 @@ except FileNotFoundError as error:
 
 category_options = get_category_options(artifact)
 
+# Update the history fields before the user submits a prediction.
+previously_contacted = st.checkbox(
+    "Customer was contacted in a previous campaign",
+    value=False,
+)
+
 with st.form("customer_prediction_form"):
     st.subheader("Customer profile")
 
@@ -116,11 +122,6 @@ with st.form("customer_prediction_form"):
 
     st.subheader("Previous campaign history")
 
-    previously_contacted = st.checkbox(
-        "Customer was contacted in a previous campaign",
-        value=False,
-    )
-
     if previously_contacted:
         history_left, history_right = st.columns(2)
 
@@ -128,10 +129,10 @@ with st.form("customer_prediction_form"):
             pdays = st.number_input(
                 "Days since the previous contact",
                 min_value=0,
-                max_value=998,
+                max_value=999,
                 value=14,
                 step=1,
-                help="This is the raw pdays value; 999 means no previous contact.",
+                help="Enter 999 when the dataset records no day count, even if previous contacts exist.",
             )
             previous = st.number_input(
                 "Number of contacts in previous campaigns",

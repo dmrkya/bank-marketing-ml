@@ -165,3 +165,17 @@ def test_model_artifact_loader_rejects_missing_file(
 
     with pytest.raises(FileNotFoundError, match="Model artifact not found"):
         predict.load_model_artifact()
+
+
+def test_csv_preserves_distinct_customer_ids(tmp_path, monkeypatch, fitted_artifact):
+    source = tmp_path / "customers.csv"
+    output = tmp_path / "predictions.csv"
+    source.write_text("customer_id,age,job\n001,35,admin\n1,40,services\n")
+    monkeypatch.setattr(predict, "INPUT_PATH", source)
+    monkeypatch.setattr(predict, "OUTPUT_PATH", output)
+    monkeypatch.setattr(predict, "load_model_artifact", lambda: fitted_artifact)
+
+    predict.main()
+
+    results = pd.read_csv(output, dtype={"customer_id": "string"})
+    assert results["customer_id"].tolist() == ["001", "1"]

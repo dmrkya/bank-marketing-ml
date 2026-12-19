@@ -292,7 +292,7 @@ def load_data() -> pd.DataFrame:
 
     data = pd.read_csv(DATA_PATH, sep=";", encoding="utf-8")
 
-    # In this dataset, 999 marks customers not contacted in a previous campaign.
+    # pdays=999 means no day count is recorded, even when previous > 0.
     previously_contacted = data["pdays"].ne(999)
 
     data["previously_contacted"] = previously_contacted.astype(int)

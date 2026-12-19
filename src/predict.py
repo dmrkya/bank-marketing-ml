@@ -124,7 +124,7 @@ def main() -> None:
         )
 
     artifact = load_model_artifact()
-    customers = pd.read_csv(INPUT_PATH)
+    customers = pd.read_csv(INPUT_PATH, dtype={"customer_id": "string"})
     results = predict_customers(customers, artifact)
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
